@@ -1,0 +1,11 @@
+# Archivos de configuración del editor
+.vscode/
+.idea/
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store
+
+# Archivos de logs o temporales
+*.log
+tmp/

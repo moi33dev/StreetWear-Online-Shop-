@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora De Costos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <div class="logo"> <a href="index.html">STREETWEAR KONCEPT</a></div>
+    <nav>
+        <ul>
+            <li><a href="inicio.html">Inicio</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="calculadora.html">Calculadora</a></li>
+        </ul>
+    </nav>
+</header>    
+<main>
+    <h2>Calculadora de Presupuesto</h2>
+    <div class="calculator" id="calculator">
+
+        <div class="product-row">
+            <div class="product-name">Hoddie Urbano</div>
+            <div class="product-desc">Capucha ajustable y diseño moderno</div>
+            <div class="product-price" data-price="39.99">$39.99</div>
+            <div class="product-qty">
+                <input type="number" min="0" value="0" onchange="calcularTotal()" aria-label="Cantidad Sudadera Urbana" />
+            </div>
+        </div>
+
+        <div class="product-row">
+            <div class="product-name">Chaqueta Bomber</div>
+            <div class="product-desc">Estilo casual y confortable</div>
+            <div class="product-price" data-price="69.99">$69.99</div>
+            <div class="product-qty">
+                <input type="number" min="0" value="0" onchange="calcularTotal()" aria-label="Cantidad Chaqueta Bomber" />
+            </div>
+        </div>
+
+        <div class="product-row">
+            <div class="product-name">Camiseta Vintage</div>
+            <div class="product-desc">Diseño retro y colores únicos</div>
+            <div class="product-price" data-price="29.99">$29.99</div>
+            <div class="product-qty">
+                <input type="number" min="0" value="0" onchange="calcularTotal()" aria-label="Cantidad Camiseta Vintage" />
+            </div>
+        </div>
+
+        <div class="product-row">
+            <div class="product-name">Pantalones Cargo</div>
+            <div class="product-desc">Funcionales y con estilo urbano</div>
+            <div class="product-price" data-price="54.99">$54.99</div>
+            <div class="product-qty">
+                <input type="number" min="0" value="0" onchange="calcularTotal()" aria-label="Cantidad Pantalones Cargo" />
+            </div>
+        </div>
+
+          <div class="buttons">
+            <button type="button" onclick="resetearCalculadora()">Reiniciar</button>
+        </div>
+
+        <div class="total-section">
+            Total: $<span id="totalAmount">0.00</span>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2025 Streetwear Koncept. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+    function calcularTotal() {
+        const calculator = document.getElementById('calculator');
+        const productRows = calculator.querySelectorAll('.product-row');
+        let total = 0;
+        productRows.forEach(row => {
+            const price = parseFloat(row.querySelector('.product-price').getAttribute('data-price'));
+            const qty = +row.querySelector('input').value || 0;
+            total += price * qty;
+        });
+        document.getElementById('totalAmount').textContent = total.toFixed(2);
+    }
+
+    function resetearCalculadora() {
+        const calculator = document.getElementById('calculator');
+        const inputs = calculator.querySelectorAll('input[type="number"]');
+        inputs.forEach(input => {
+            input.value = 0;
+        });
+        calcularTotal();
+        }
+</script>
+
+</body>
+</html>
